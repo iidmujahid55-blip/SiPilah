@@ -120,6 +120,16 @@ CREATE TABLE IF NOT EXISTS `settings` (
 -- SEED DATA
 -- =========================================================================
 
+-- Seed Demo Account
+-- NOTE: The demo account below stores the password in plain text by request.
+-- This is NOT RECOMMENDED for production environments. To use hashed demo password instead,
+-- remove the plain text here or set up the environment to store hashes.
+INSERT INTO `users` (`name`, `email`, `password_hash`, `avatar`, `level`, `points`, `accuracy`, `co2_saved`, `trees_saved`) VALUES
+('Demo User', 'demo@sipilah.app', 'demo12345', 'https://api.dicebear.com/7.x/adventurer/svg?seed=Demo%20User', 1, 250, 98.50, 12.50, 3);
+
+INSERT INTO `settings` (`user_id`, `notifications`, `dark_mode`, `language`) VALUES
+((SELECT `id` FROM `users` WHERE `email` = 'demo@sipilah.app'), 1, 0, 'Indonesian');
+
 -- Seed Badges
 INSERT INTO `badges` (`id`, `name`, `icon`, `description`, `criteria`) VALUES
 (1, 'First Sort', 'camera', 'Successfully identified your first waste item.', '1 items sorted'),
